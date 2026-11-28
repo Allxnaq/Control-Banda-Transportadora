@@ -1,0 +1,91 @@
+1. ESTRUCTURA DEL PROYECTO
+=======================
+
+src/
+  python/
+    detector_banda_windows.py
+      Programa principal de control automatico por estaciones mediante vision.
+      Detecta el QR, determina la estacion y envia D/I/S al firmware.
+    controlador_P_banda.py
+      Alternativa basada en un controlador proporcional y posicion calibrada.
+      Lee results/calibracion_banda.npz y genera results/registro_por_QR.xlsx.
+
+  firmware/
+    BandaIdeaBoard.ino
+      Firmware que se carga en la ESP32/IdeaBoard y controla el puente H.
+
+  identificacion/
+    experimento.py
+      Genera corridas experimentales para identificar el modelo de la banda.
+    identificar.m
+      Procesa las corridas experimentales en MATLAB.
+    verificar_sim.py
+      Verifica por separado el ajuste con datos simulados.
+    config.json
+      Configuracion de camara, fuente, PWM y corridas.
+
+Test/
+  probar_motor.py
+  probar_pwm_manual.py
+  Pruebas manuales. Se usan antes del control automatico.
+
+results/
+  calibracion_banda.npz
+  registro_por_QR.xlsx (cuando el controlador proporcional lo crea)
+  identificacion/datos/real/ajuste/
+  identificacion/datos/real/validacion/
+  identificacion/modelos/
+  Contiene calibracion, registros de operaciones y resultados experimentales.
+
+archive/
+  Versiones obsoletas conservadas para referencia. No se necesitan para ejecutar el proyecto.
+
+RECOMENDACION
+=============
+
+Use detector_banda_windows.py con BandaIdeaBoard.ino para el control automatico
+por estaciones. Use controlador_P_banda.py solamente si quiere la alternativa
+proporcional que utiliza el archivo de calibracion.
+
+INSTALACION Y EJECUCION
+=======================
+
+1. Instale las dependencias desde la carpeta del proyecto:
+   py -m pip install -r requirements.txt
+2. Apague la alimentacion del motor.
+3. Abra src/firmware/BandaIdeaBoard.ino en Arduino IDE.
+4. Confirme el conector fisico: MOTOR 1 o MOTOR 2.
+5. Ajuste INVERTIR hasta que D e I tengan el sentido correcto.
+6. Cargue el firmware en ESP32 Dev Module con el COM correcto.
+7. Mantenga la fuente del motor dentro de su rango seguro (3-6 V).
+8. Ejecute una prueba manual desde la raiz del proyecto:
+   py Test/probar_motor.py
+9. Pruebe con banda vacia y un paro fisico accesible.
+10. Ejecute el control principal:
+    py src/python/detector_banda_windows.py
+11. Calibre el borde derecho con un clic antes de operar.
+
+CONTROL POR ZONA
+================
+
+detector_banda_windows.py no usa los datos de identificacion ni ajuste/validacion.
+No genera registro_por_QR.xlsx.
+
+CONTROL PROPORCIONAL
+====================
+
+Ejecute el archivo alternativo:
+  py src/python/controlador_P_banda.py
+
+Este programa:
+- Lee results/calibracion_banda.npz.
+- Guarda o actualiza results/registro_por_QR.xlsx.
+- Crea una pestaña por cada QR distinto.
+
+NOTA DE SEGURIDAD
+=================
+
+El firmware incluye watchdog, pero no sustituye un paro fisico.
+No ejecute hardware sin comprobar alimentacion, sentido del motor y limites.
+El firmware fue compilado/emulado como comprobacion; falta validar totalmente
+en el hardware real.

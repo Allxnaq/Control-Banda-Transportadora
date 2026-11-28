@@ -1,0 +1,63 @@
+DATOS Y RESULTADOS DEL PROYECTO
+===============================
+
+results/calibracion_banda.npz
+  Calibracion lineal usada por controlador_P_banda.py para transformar pixeles
+  en posicion. Puede incluir posiciones y parametros de vision.
+
+results/registro_por_QR.xlsx
+  Registro de visitas generado por controlador_P_banda.py, no por la identificacion
+  ni por detector_banda_windows.py. Contiene una pestaña por QR. Cada hoja guarda
+  recorrido, hora de inicio, estaciones visitadas, secuencia y estado final.
+
+results/identificacion/datos/real/ajuste/
+  Dos corridas reales usadas para estimar el modelo de la planta.
+  Son las corridas pares originales segun la numeracion preservada en metadatos.
+
+results/identificacion/datos/real/validacion/
+  Dos corridas reales independientes usadas para comprobar si el modelo ajustado
+  predice correctamente datos que no fueron empleados en su ajuste.
+  Son las corridas impares originales segun la numeracion preservada.
+
+results/identificacion/modelos/
+  Controlador y modelos identificados en MATLAB:
+  controlador_banda.m/.mat, planta_banda.mat,
+  modelos_terminal.mat y modelos_efectivo.mat.
+
+AJUSTE CONTRA VALIDACION
+========================
+
+El ajuste se usa para calcular los parametros del modelo.
+La validacion se usa despues para medir su precision sobre corridas nuevas.
+No se deben mezclar las carpetas ni usarlas como si fueran registros de visitas.
+
+Cada corrida consta de archivos JSON y XLSX con el mismo nombre.
+El JSON contiene metadatos y reproduce la hoja Metadatos del Excel.
+El XLSX contiene los datos y, cuando corresponde, la hoja de ordenes.
+
+CODIGO QUE PRODUCE LOS DATOS
+============================
+
+src/identificacion/experimento.py
+  Genera corridas reales o simuladas y coloca los archivos en
+  results/identificacion/datos/segun_modo/ajuste o validacion.
+
+src/identificacion/identificar.m
+  Lee adjustment y validacion desde results/identificacion/datos/real.
+  Estima modelos con entrada terminal y con zona muerta efectiva.
+  El segundo argumento del MATLAB representa el umbral de zona muerta medido
+  experimentalmente; el valor por defecto es 2.5 V.
+
+src/identificacion/verificar_sim.py
+  Verificacion independiente con Python de datos simulados.
+
+TESTS
+=====
+
+Test/probar_motor.py
+  Prueba manual de direccion D/I con banda vacia.
+
+Test/probar_pwm_manual.py
+  Prueba manual supervisada de niveles PWM.
+
+Los datos de Test no representan datos de ajuste ni validacion.

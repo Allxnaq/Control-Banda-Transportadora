@@ -1,0 +1,38 @@
+ESTRUCTURA ORGANIZADA
+=====================
+
+src/
+  python/
+    controlador_P_banda.py
+      Controlador proporcional/PWM principal.
+    detector_banda_windows.py
+      Control automatico por estaciones con vision.
+  firmware/
+    BandaIdeaBoard.ino
+      Firmware ESP32/IdeaBoard activo.
+  identificacion/
+    experimento.py
+      Protocolo de ensayos y generacion de datos.
+    identificar.m
+      Analisis MATLAB de los datos experimentales.
+    verificar_sim.py
+      Verificacion independiente de la identificacion simulada.
+    config.json
+    requirements.txt
+
+Test/
+  probar_motor.py
+  probar_pwm_manual.py
+  Utilidades manuales y supervisadas para validar direccion y PWM.
+
+results/
+  calibracion_banda.npz
+  identificacion/datos/real/ajuste/
+  identificacion/datos/real/validacion/
+  identificacion/modelos/
+  Evidencia experimental y modelos identificados.
+
+archive/
+  Copias de documentos y versiones antiguas conservadas sin uso activo.
+  obsolete/identificacion_final_duplicada/
+  obsolete/vision_banda.py

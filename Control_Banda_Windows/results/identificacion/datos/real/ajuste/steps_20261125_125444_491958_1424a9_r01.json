@@ -1,0 +1,138 @@
+{
+  "exp_id": "20261125_125444_491958_1424a9",
+  "experimento": "steps",
+  "repeticion": 1,
+  "sim": false,
+  "estado": "completo",
+  "fecha_hora_inicio": "2026-11-25T12:54:44.491958-06:00",
+  "fecha_hora_fin": "2026-11-25T12:55:22.181659-06:00",
+  "fps_medido": 29.9450864962122,
+  "intervalos_s": {
+    "media": 0.03339446022727273,
+    "desviacion": 0.004500469578709025,
+    "maximo": 0.049026900000001206
+  },
+  "cuadros_invalidos": 0,
+  "cortes_seguridad": [],
+  "inversiones_seguridad": [],
+  "Vsupply": 6,
+  "tabla_duty_V": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      255.0,
+      6.0
+    ]
+  ],
+  "calibracion": {
+    "px0": 27,
+    "px1": 626,
+    "cm0": 0.0,
+    "cm1": 54.0,
+    "frame_width": 640,
+    "frame_height": 480
+  },
+  "camara": {
+    "autofocus": {
+      "solicitado": 0,
+      "aceptado": false,
+      "leido": -1.0
+    },
+    "fps": {
+      "solicitado": 30,
+      "aceptado": true,
+      "leido": 30.00003000003
+    },
+    "autoexposure": {
+      "solicitado": null,
+      "aceptado": false,
+      "leido": -1.0
+    },
+    "exposure": {
+      "solicitado": null,
+      "aceptado": false,
+      "leido": -7.0
+    },
+    "focus": {
+      "solicitado": null,
+      "aceptado": false,
+      "leido": -1.0
+    }
+  },
+  "parametros": {
+    "fps": 30,
+    "x_min": 0.0,
+    "x_max": 54.0,
+    "margin_cm": 10.0,
+    "max_lost_frames": 4,
+    "max_voltage": 6.0,
+    "Vsupply": 6.0,
+    "duty_voltage_table": null,
+    "calibration": {
+      "px0": 27,
+      "px1": 626,
+      "cm0": 0.0,
+      "cm1": 54.0,
+      "frame_width": 640,
+      "frame_height": 480
+    },
+    "camera": {
+      "manual_exposure": null,
+      "manual_focus": null,
+      "auto_exposure_off_value": null,
+      "index": 1,
+      "tracking_min_score": 0.76
+    },
+    "serial": {
+      "port": "COM3",
+      "baud": 115200,
+      "heartbeat_s": 0.05,
+      "watchdog_s": 0.2
+    },
+    "steps": {
+      "levels_V": [
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0
+      ],
+      "pulse_s": 1.0,
+      "pause_s": 1.5
+    },
+    "randlevels": {
+      "levels_V": [
+        -6,
+        -5,
+        -4,
+        -3,
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hold_min_s": 0.3,
+      "hold_max_s": 1.0,
+      "duration_s": 60.0
+    },
+    "deadzone": {
+      "ramp_max_V": 4.0,
+      "ramp_s": 20.0,
+      "pause_s": 1.5
+    },
+    "sim": {
+      "K": 3.5,
+      "delay_s": 0.06,
+      "deadzone_V": 2.5,
+      "noise_cm": 0.05,
+      "pixels_per_cm": 20.0,
+      "Vsupply": 6.0,
+      "seed": 20261125
+    },
+    "repetitions": 4,
+    "output_dir": "datos"
+  }
+}
