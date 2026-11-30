@@ -92,28 +92,4 @@ La solución de una cámara reduce la cantidad de dispositivos de captura y simp
 | Jose Emanuel Varela Sobalvarro | Prototipo de captura, detección por color, interfaz y propuesta de dos estaciones; apoyo a Allan en las sesiones de laboratorio. | Revisar QR, calibración y división de estaciones mediante una cámara. |
 | Esteban Vargas Fernández | Apoyo en montaje, integración y pruebas físicas de la planta junto con Santiago y Ennos. | Revisar registros experimentales, validación y evidencia audiovisual. |
 
-Las contribuciones de la segunda columna se basan en el registro inicial y en el testimonio del integrante. Las asignaciones de revisión de la tercera columna distribuyen el trabajo documental restante y no acreditan autoría histórica de archivos. Las responsabilidades técnicas no confirmadas deberán ratificarse con los integrantes.
-
-## Evidencias y pendientes de cierre
-
-- [Implementación Windows y guía de ejecución](../Control_Banda_Windows/LEEME.txt).
-- [Descripción de datos](../Control_Banda_Windows/LEEME_DATOS.txt).
-- [Corridas reales](../Control_Banda_Windows/results/identificacion/datos/real/).
-- [Modelos y controlador](../Control_Banda_Windows/results/identificacion/modelos/).
-- [Videos disponibles](../pruebas/).
-- Ratificar fechas de montaje, integrantes responsables de cada archivo, resultados de pruebas físicas y contribuciones mediante el historial de commits.
-- Incorporar la comparación audiovisual requerida y los resultados de desempeño del sistema controlado si no están registrados todavía.
-
-## Para agregar una sesión nueva
-**Fecha y hora:** __ / __ / ____ — __:__  
-**Participantes:**  
-**Objetivo:**  
-**Actividades desarrolladas (quién hizo qué):**  
-**Decisiones y razones:**  
-**Resultados medibles / evidencia (captura, archivo, video, commit):**  
-**Dificultades / fallos:**  
-**Próximos pasos y responsables:**
-
-## Criterio para el historial Git
-
-Cada integrante debe crear sus propios commits con su cuenta y trabajo real. No fabricar commits ni adjudicarle a una persona aportes de otra; documentar contribuciones de montaje, electrónica, pruebas y redacción en la bitácora aunque no sean código.
+Las contribuciones de la segunda columna se basan en el registro inicial y en el testimonio del integrante. Las asignaciones de revisión de la tercera columna distribuyen el trabajo documental restante y no acreditan autoría histórica de archivos. 
