@@ -103,7 +103,6 @@ Para terminar: cerrar los programas, ejecutar `adb kill-server` y desactivar la 
 - El análisis de control debe actualizarse con los componentes físicos y tiempos de muestreo reales; no basta con reutilizar el modelo preliminar.
 
 ## Registro y entregables
-
-El proyecto exige informe matemático (modelo y compensador), bitácora, repositorio Git con contribución de cada integrante, videos **sin control versus con control** y exposición final. Ver [`docs/BITACORA.md`](docs/BITACORA.md) para el historial y [`docs/PLAN_PRUEBAS.md`](docs/PLAN_PRUEBAS.md) para el plan de la sesión siguiente.
+Ver [`docs/BITACORA.md`](docs/BITACORA.md) para el historial y [`docs/PLAN_PRUEBAS.md`](docs/PLAN_PRUEBAS.md) para el plan de la sesión siguiente.
 
 > Este repositorio documenta un **trabajo en progreso**: no se atribuyen como realizadas pruebas que el equipo todavía no ha confirmado.
