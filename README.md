@@ -105,4 +105,4 @@ Para terminar: cerrar los programas, ejecutar `adb kill-server` y desactivar la 
 ## Registro y entregables
 Ver [`docs/BITACORA.md`](docs/BITACORA.md) para el historial y [`docs/PLAN_PRUEBAS.md`](docs/PLAN_PRUEBAS.md) para el plan de la sesión siguiente.
 
-> Este repositorio documenta un **trabajo en progreso**: no se atribuyen como realizadas pruebas que el equipo todavía no ha confirmado.
+
